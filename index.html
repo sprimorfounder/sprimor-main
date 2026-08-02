@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPRIMOR</title>
+    <!-- Tailwind via CDN + custom config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a', 950: '#172554' },
+                        accent: { 400: '#fb923c', 500: '#f97316', 600: '#ea580c' }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 2s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-10px)' } },
+                        pulseSoft: { '0%, 100%': { opacity: '1' }, '50%': { opacity: '0.7' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        .hero-bg {
+            background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(37, 99, 235, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 50% at 85% 50%, rgba(249, 115, 22, 0.06) 0%, transparent 50%),
+                linear-gradient(180deg, #f8fafc 0%, #ffffff 40%);
+        }
+
+        .hero-pattern {
+            background-image: radial-gradient(rgba(37, 99, 235, 0.04) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #1e40af 0%, #2563eb 40%, #1e40af 70%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .badge-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: pulseSoft 2s ease-in-out infinite;
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+
+<body class="font-sans text-slate-800 antialiased bg-white">
+
+    <!-- ===== NAV ===== (simple, just logo + contact) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 nav-blur border-b border-slate-100/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#" class="flex items-center gap-2">
+                    <img src="logo.png" alt="SPRIMOR Logo" class="h-9 w-auto">
+                    <span class="text-xl font-extrabold tracking-tight text-slate-900">SPRIMOR</span>
+                </a>
+                <a href="mailto:founder@sprimor.com"
+                    class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors hidden sm:block">founder@sprimor.com</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== (clean coming soon) -->
+    <section class="hero-bg hero-pattern min-h-screen flex items-center justify-center pt-20 pb-16 px-4">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-md border border-slate-100 mb-8 animate-fade-in">
+                <span class="badge-dot"></span>
+                <span class="text-sm font-semibold text-brand-700">🚀 Launching Soon</span>
+            </div>
+
+            <h1
+                class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-slate-900 leading-tight mb-6 animate-slide-up">
+                The Operating System <br class="hidden sm:block" />
+                <span class="shimmer-text">for Contractors</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed animate-slide-up"
+                style="animation-delay: 0.1s;">
+                From first call to final payment — one simple platform for customers, jobs, estimates, invoices, and
+                payments.
+            </p>
+
+            <!-- minimal CTA: just mailto -->
+            <div class="animate-slide-up" style="animation-delay: 0.2s;">
+                <a href="mailto:founder@sprimor.com"
+                    class="inline-flex items-center px-8 py-4 bg-accent-500 text-white font-bold rounded-xl hover:bg-accent-600 transition-all shadow-lg shadow-orange-200 hover:shadow-xl hover:shadow-orange-300 text-lg">
+                    Get Early Access
+                    <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+                <p class="text-sm text-slate-400 mt-4">No forms. Just drop us a line.</p>
+            </div>
+
+            <!-- trade badges (keeps it visual) -->
+            <div class="mt-12 flex flex-wrap justify-center gap-2 sm:gap-3">
+                <span
+                    class="px-3 py-1.5 bg-white rounded-full text-xs font-medium text-slate-600 shadow-sm border border-slate-100">🔧
+                    Plumbing</span>
+                <span
+                    class="px-3 py-1.5 bg-white rounded-full text-xs font-medium text-slate-600 shadow-sm border border-slate-100">⚡
+                    Electrical</span>
+                <span
+                    class="px-3 py-1.5 bg-white rounded-full text-xs font-medium text-slate-600 shadow-sm border border-slate-100">❄️
+                    HVAC</span>
+                <span
+                    class="px-3 py-1.5 bg-white rounded-full text-xs font-medium text-slate-600 shadow-sm border border-slate-100">🏠
+                    Roofing</span>
+                <span
+                    class="px-3 py-1.5 bg-white rounded-full text-xs font-medium text-slate-600 shadow-sm border border-slate-100">🌿
+                    Landscaping</span>
+                <span
+                    class="px-3 py-1.5 bg-white rounded-full text-xs font-medium text-slate-600 shadow-sm border border-slate-100">🎨
+                    Painting</span>
+                <span
+                    class="px-3 py-1.5 bg-white rounded-full text-xs font-medium text-slate-600 shadow-sm border border-slate-100">🧹
+                    Cleaning</span>
+                <span
+                    class="px-3 py-1.5 bg-white rounded-full text-xs font-medium text-slate-600 shadow-sm border border-slate-100">🏗️
+                    General</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MINIMAL FOOTER ===== -->
+    <footer class="bg-slate-900 text-white py-6 border-t border-slate-800">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm">
+            <div class="flex items-center gap-2">
+                <img src="logo.png" alt="SPRIMOR Logo" class="h-9 w-auto">
+                <span class="font-bold">SPRIMOR</span>
+            </div>
+            <div class="text-slate-400">© 2026 — All rights reserved.</div>
+            <a href="mailto:founder@sprimor.com"
+                class="text-slate-400 hover:text-white transition-colors">founder@sprimor.com</a>
+        </div>
+    </footer>
+
+    <!-- tiny script for smooth scroll if any internal link -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href === '#') return;
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 80, behavior: 'smooth' });
+        }));
+    </script>
+</body>
+
+</html>
